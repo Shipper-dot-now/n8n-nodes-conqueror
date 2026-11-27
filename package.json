@@ -1,0 +1,56 @@
+{
+	"name": "@conquerorapp/n8n-nodes-conqueror",
+	"version": "0.1.0",
+	"description": "n8n node for Conqueror: keyword research, SERP, domain and backlink data, site audits and AI search visibility.",
+	"license": "MIT",
+	"homepage": "https://github.com/Shipper-dot-now/n8n-nodes-conqueror#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"conqueror",
+		"seo",
+		"keyword research",
+		"serp",
+		"site audit"
+	],
+	"author": {
+		"name": "Conqueror",
+		"email": "support@conquerorapp.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Shipper-dot-now/n8n-nodes-conqueror.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ConquerorApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Conqueror/Conqueror.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
