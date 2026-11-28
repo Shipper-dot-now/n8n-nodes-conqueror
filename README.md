@@ -33,7 +33,7 @@ Every operation runs in one of your Conqueror projects, picked from a list or gi
 | Domain | Get Overview | A domain's organic traffic, keyword count, backlinks and referring domains |
 | Domain | Get Ranked Keywords | The keywords a domain or page ranks for, with rank, volume and traffic |
 | Backlink | Get Overview | Total backlinks, referring domains and top referring domains |
-| Site Audit | Start | Crawl a site for SEO issues (runs in the background) |
+| Site Audit | Start | Crawl a site for SEO issues (runs in the background). The crawl is free; only Lighthouse uses credits |
 | Site Audit | Get Status | An audit's progress and summary (leave Audit ID empty for the latest) |
 | Site Audit | Get Issues | The issues an audit found, filtered by severity or type |
 | AI Search | Get Visibility | Brand mentions in ChatGPT and Google AI Overviews, with share of voice against competitors |
@@ -58,7 +58,7 @@ Requires n8n 1.0 or later.
 
 ## Usage
 
-- **Credits.** Research, SERP, domain, backlink, AI search and site audit operations use your Conqueror plan's SEO data, like the same actions in the app. Listing projects, saved keywords and audit results doesn't.
+- **Credits.** Research, SERP, domain, backlink and AI search operations use your Conqueror plan's SEO data, like the same actions in the app. A site audit's crawl is free; only its Lighthouse run uses credits (turn off Run Lighthouse to skip them). Free and trial accounts can audit up to 50 pages. Listing projects, saved keywords and audit results uses none.
 - **Lists of inputs.** Fields like Seed Keywords and Keywords take values separated by commas (or new lines). Each seed or keyword is one lookup.
 - **Site audits run in the background.** Start returns an `auditId`. Use a Wait node (a few minutes for a small site), then Get Status and Get Issues with that ID.
 - **Errors.** Conqueror's message is shown as is, for example when the project isn't in the key's workspace or the plan's allowance is used up. Turn on **Continue On Fail** to keep a workflow going past a failed item.
