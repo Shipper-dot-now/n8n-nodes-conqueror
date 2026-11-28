@@ -1,0 +1,31 @@
+# Runs n8n's community package scanner against the version on npm: the same
+# check n8n runs before verifying a node (provenance, source and lint).
+# Run it after each release from the Actions tab.
+
+name: Scan published package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to scan (empty for latest)'
+        required: false
+        default: ''
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Scan
+        run: |
+          PACKAGE="@conquerorapp/n8n-nodes-conqueror"
+          if [ -n "$VERSION" ]; then PACKAGE="$PACKAGE@$VERSION"; fi
+          npx -y @n8n/scan-community-package "$PACKAGE"
+        env:
+          VERSION: ${{ inputs.version }}
